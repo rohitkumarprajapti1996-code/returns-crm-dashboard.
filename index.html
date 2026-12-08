@@ -1172,7 +1172,85 @@ body.crm-authenticated #dr{
 .crm-pct-track i{height:100%;display:block;border-radius:99px}
 .crm-pct-row small{font-size:10px;color:var(--mu)}
 @media(max-width:900px){.crm-pct-grid{grid-template-columns:1fr}}
-</style></head><body><div class="login" id="loginScreen" aria-modal="true" role="dialog" aria-labelledby="loginTitle"><section class="login-showcase" aria-label="Returns CRM overview">
+
+/* Modern dual-theme layer. Presentation only; no data or workflow logic is changed. */
+body.crm-authenticated[data-crm-theme="light"]{
+  color-scheme:light;
+  --crm-bg:#f4f7fb;--crm-ink:#172b46;--crm-muted:#71839b;--crm-line:#e4eaf2;
+}
+body.crm-authenticated[data-crm-theme="dark"]{
+  color-scheme:dark;
+  --crm-bg:#0b1220;--crm-ink:#e8eef8;--crm-muted:#9aabc1;--crm-line:#26354a;
+  background:var(--crm-bg)!important;color:var(--crm-ink)!important;
+}
+body.crm-authenticated[data-crm-theme="dark"] .layout,
+body.crm-authenticated[data-crm-theme="dark"] .w{background:var(--crm-bg)!important;color:var(--crm-ink)!important}
+body.crm-authenticated[data-crm-theme="dark"] .top{border-bottom-color:var(--crm-line)!important}
+body.crm-authenticated[data-crm-theme="dark"] .top h1,
+body.crm-authenticated[data-crm-theme="dark"] .top h2,
+body.crm-authenticated[data-crm-theme="dark"] .w h1,
+body.crm-authenticated[data-crm-theme="dark"] .w h2,
+body.crm-authenticated[data-crm-theme="dark"] .w h3,
+body.crm-authenticated[data-crm-theme="dark"] .w b{color:#e8eef8!important}
+body.crm-authenticated[data-crm-theme="dark"] .top .eyebrow,
+body.crm-authenticated[data-crm-theme="dark"] .m,
+body.crm-authenticated[data-crm-theme="dark"] .w small,
+body.crm-authenticated[data-crm-theme="dark"] .w label{color:#9aabc1!important}
+body.crm-authenticated[data-crm-theme="dark"] .kp div,
+body.crm-authenticated[data-crm-theme="dark"] .bar,
+body.crm-authenticated[data-crm-theme="dark"] .sh,
+body.crm-authenticated[data-crm-theme="dark"] .projection-page,
+body.crm-authenticated[data-crm-theme="dark"] .projection-kpi,
+body.crm-authenticated[data-crm-theme="dark"] .projection-upload-card,
+body.crm-authenticated[data-crm-theme="dark"] .projection-filterbar,
+body.crm-authenticated[data-crm-theme="dark"] .tw,
+body.crm-authenticated[data-crm-theme="dark"] .card,
+body.crm-authenticated[data-crm-theme="dark"] .panel,
+body.crm-authenticated[data-crm-theme="dark"] .modal,
+body.crm-authenticated[data-crm-theme="dark"] .report-card{
+  background:#121e30!important;color:#dce6f4!important;border-color:#293950!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.16)!important;
+}
+body.crm-authenticated[data-crm-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.crm-authenticated[data-crm-theme="dark"] select,
+body.crm-authenticated[data-crm-theme="dark"] textarea{
+  background:#0d1727!important;color:#e4edf8!important;border-color:#30425b!important;
+}
+body.crm-authenticated[data-crm-theme="dark"] input::placeholder,
+body.crm-authenticated[data-crm-theme="dark"] textarea::placeholder{color:#7589a4!important}
+body.crm-authenticated[data-crm-theme="dark"] table{background:#121e30!important;color:#dce6f4!important}
+body.crm-authenticated[data-crm-theme="dark"] th{background:#1a2a40!important;color:#aebed2!important;border-color:#30425b!important}
+body.crm-authenticated[data-crm-theme="dark"] td{background:#121e30!important;color:#c4d1e1!important;border-color:#26364c!important}
+body.crm-authenticated[data-crm-theme="dark"] tbody tr:hover td{background:#1a2b42!important}
+body.crm-authenticated[data-crm-theme="dark"] .updbar,
+body.crm-authenticated[data-crm-theme="dark"] .projection-tabs,
+body.crm-authenticated[data-crm-theme="dark"] .projection-titlebar{color:#cbd7e7!important}
+body.crm-authenticated[data-crm-theme="dark"] .projection-tabs button,
+body.crm-authenticated[data-crm-theme="dark"] .projection-secondary{background:#1b2c43!important;color:#dbe6f5!important;border-color:#344a65!important}
+body.crm-authenticated[data-crm-theme="dark"] .projection-primary{color:#fff!important}
+body.crm-authenticated[data-crm-theme="dark"] .login,
+body[data-crm-theme="dark"] #loginScreen{background:#0b1220!important;color:#e8eef8!important}
+body[data-crm-theme="dark"] #loginScreen .login-card,
+body[data-crm-theme="dark"] #loginScreen .login-panel,
+body[data-crm-theme="dark"] #loginScreen .login-form{background:#121e30!important;color:#e8eef8!important;border-color:#293950!important}
+body[data-crm-theme="dark"] #loginScreen h1,
+body[data-crm-theme="dark"] #loginScreen h2,
+body[data-crm-theme="dark"] #loginScreen p,
+body[data-crm-theme="dark"] #loginScreen label{color:#e0e9f6!important}
+.crm-theme-toggle{
+  position:fixed!important;z-index:99999!important;top:16px!important;right:18px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  min-height:38px!important;padding:8px 13px!important;border:1px solid #d8e1ed!important;
+  border-radius:999px!important;background:#fff!important;color:#203653!important;
+  box-shadow:0 5px 18px rgba(26,49,79,.12)!important;font:650 12px/1.1 Inter,system-ui,sans-serif!important;
+  cursor:pointer!important;transition:transform .16s ease,box-shadow .16s ease!important;
+}
+.crm-theme-toggle:hover{transform:translateY(-1px)!important;box-shadow:0 8px 22px rgba(26,49,79,.18)!important}
+body[data-crm-theme="dark"] .crm-theme-toggle{background:#18263a!important;color:#e8eef8!important;border-color:#344a65!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important}
+.crm-theme-toggle:focus-visible{outline:3px solid #64b8ff!important;outline-offset:3px!important}
+@media(max-width:760px){.crm-theme-toggle{top:10px!important;right:10px!important;min-height:34px!important;padding:7px 10px!important;font-size:11px!important}}
+@media(prefers-reduced-motion:reduce){.crm-theme-toggle{transition:none!important}.crm-theme-toggle:hover{transform:none!important}}
+</style></head><body><button type="button" id="crmThemeToggle" class="crm-theme-toggle" aria-label="Switch colour theme" title="Switch colour theme"><span aria-hidden="true">☾</span><span>Dark mode</span></button><div class="login" id="loginScreen" aria-modal="true" role="dialog" aria-labelledby="loginTitle"><section class="login-showcase" aria-label="Returns CRM overview">
   <div class="showcase-topline"><span class="showcase-live-dot"></span><span>PW OPERATIONS SUITE</span><span class="showcase-topline-rule"></span><span class="showcase-version">WORKSPACE / 01</span></div>
   <div class="showcase-copy">
     <div class="showcase-kicker">RETURNS OPERATIONS, CONNECTED</div>
@@ -1936,4 +2014,27 @@ function downloadProjectionSheet(){
  var url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=(name||"Print_Projection").replace(/[^a-z0-9_-]+/gi,"_")+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(url)},1000);
 }
 
-</script></body></html>
+</script><script>
+(function(){
+  var key="returns-crm-theme";
+  var button=document.getElementById("crmThemeToggle");
+  function apply(theme){
+    theme=theme==="dark"?"dark":"light";
+    document.body.setAttribute("data-crm-theme",theme);
+    try{localStorage.setItem(key,theme)}catch(e){}
+    if(button){
+      button.innerHTML=theme==="dark"?' <span aria-hidden="true">☀</span><span>Light mode</span> ':' <span aria-hidden="true">☾</span><span>Dark mode</span> ';
+      button.setAttribute("aria-label",theme==="dark"?"Switch to light theme":"Switch to dark theme");
+      button.title=theme==="dark"?"Switch to light theme":"Switch to dark theme";
+      button.setAttribute("aria-pressed",theme==="dark"?"true":"false");
+    }
+  }
+  var saved="";
+  try{saved=localStorage.getItem(key)||""}catch(e){}
+  apply(saved==="dark"?"dark":"light");
+  if(button)button.addEventListener("click",function(){
+    apply(document.body.getAttribute("data-crm-theme")==="dark"?"light":"dark");
+  });
+})();
+</script>
+</body></html>
