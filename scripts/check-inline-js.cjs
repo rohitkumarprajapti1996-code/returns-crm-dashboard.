@@ -44,7 +44,12 @@ for (const file of files) {
     ["duplicate All File Pipelines section is absent", !html.includes("All File Pipelines")],
     ["original dashboard pipeline renderer exists", /function\s+pipe\s*\(/.test(html)],
   ];
-  for (const [label, ok] of checks) {
+  checks.push(
+    ["warehouse baseline contains no embedded records", html.includes("var WAREHOUSE_BASELINE=[]") && !html.includes("var WAREHOUSE_BASELINE=[{")],
+    ["preview dataset contains no embedded records", html.includes("var U=[]") && !html.includes("var U=[{")],
+    ["manual approval request flow exists", html.includes('status:isAdmin?"approved":"pending"') && html.includes("pending administrator approval")],
+    ["admin access review panel exists", html.includes('id="crmAccessAdmin"') && html.includes("function loadAccessRequests()") && html.includes("function reviewAccessRequest(")],
+  );  for (const [label, ok] of checks) {
     console.log((ok ? "PASS" : "FAIL") + ": " + file + ": " + label);
     if (!ok) failed = true;
   }
