@@ -14,9 +14,13 @@ to authenticated
 with check (
   user_id = (select auth.uid())
   and lower(email) = lower(coalesce((select auth.jwt())->>'email', ''))
-  and status = 'pending'
-  and reviewed_at is null
-  and reviewed_by is null
+  and (
+    (status = 'pending' and reviewed_at is null and reviewed_by is null)
+    or (
+      lower(coalesce((select auth.jwt())->>'email', '')) = 'rohitkumarprajapti1996@gmail.com'
+      and status = 'approved'
+    )
+  )
 );
 
 create policy "CRM admin can review all access requests"
